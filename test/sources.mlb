@@ -1,0 +1,13 @@
+(* Test executable basis: the BPE library plus the harness, helpers, and
+   per-feature suites. *)
+$(SML_LIB)/basis/basis.mlb
+
+../src/bpe.mlb
+
+harness.sml
+support.sml
+test_train.sml
+test_encode.sml
+test_vocab.sml
+entry.sml
+main.sml
