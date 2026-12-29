@@ -64,7 +64,7 @@ struct
   (* Explode a raw word into single-character symbols plus the marker. The
      empty word becomes just [marker] internally; callers special-case it. *)
   fun symbolsOf w =
-    List.map Char.toString (String.explode w) @ [marker]
+    List.map String.str (String.explode w) @ [marker]
 
   (* Group equal words, accumulating their multiplicities, preserving nothing
      about order (training is order-independent because selection is a pure
