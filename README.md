@@ -12,7 +12,7 @@ back into the original string. No FFI, no external dependencies, and
 
 ## Status
 
-- 51 assertions, green on MLton and Poly/ML.
+- 57 assertions, green on MLton and Poly/ML.
 - Basis library only; no vendored dependencies, builds standalone.
 - Pure and deterministic across compilers: no FFI, no wall-clock, no ambient
   randomness, no threads. The same corpus always yields the same merge table,
@@ -137,7 +137,7 @@ make example     # build + run examples/demo.sml
 make clean
 ```
 
-Both compilers run the same strict-TDD suite (51 assertions) over the classic
+Both compilers run the same strict-TDD suite (57 assertions) over the classic
 Sennrich et al. worked-example corpus (`low`×5, `lower`×2, `newest`×6,
 `widest`×3) with hand-derived expected results: the exact merge order and
 frequency ranking, deterministic lexicographic tie-breaking (including

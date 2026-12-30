@@ -75,6 +75,25 @@ struct
              Harness.checkString ("round-trip " ^ (if w = "" then "<empty>" else w))
                (w, B.decode (B.encode m w)))
           words
+
+      val () = Harness.section "every byte round-trips"
+      fun roundTrips m w = B.decode (B.encode m w) = w
+      val () = Harness.check "all 256 single-byte words"
+                 (List.all (roundTrips m)
+                    (List.tabulate (256, fn n => String.str (Char.chr n))))
+      val () = Harness.checkStringList "quote and backslash are single symbols"
+                 (["a", "\"", "\\", "</w>"], B.encode m "a\"\\")
+      (* U+00E9 is the two bytes 195, 169; training merges them. *)
+      val utf8 = "caf\195\169"
+      val mu = B.train [utf8, utf8, "\195\169t\195\169"] 3
+      val () = Harness.check "UTF-8 word, no merges" (roundTrips m0 utf8)
+      val () = Harness.check "UTF-8 word, trained" (roundTrips mu utf8)
+      val () = Harness.check "UTF-8 bytes merge first"
+                 (case B.rules mu of
+                    (l, r) :: _ => l = "\195" andalso r = "\169"
+                  | [] => false)
+      val () = Harness.check "vocab holds raw bytes"
+                 (List.exists (fn s => s = "\195\169") (B.vocab mu))
     in
       ()
     end
